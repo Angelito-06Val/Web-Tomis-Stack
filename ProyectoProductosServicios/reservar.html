@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservar Cancha – Collage Juan Tomis Stack</title>
+  <link rel="stylesheet" href="styleReserva.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <h1>COLLAGE<br><span>JUAN TOMIS STACK</span></h1>
+    </div>
+    <div class="menu">
+      <a href="inicio.html">Inicio</a>
+      <a href="reserva.html" class="active">Reservar cancha</a>
+      <a href="mis-reservas.html">Mis reservas</a>
+    </div>
+    <button id="logoutBtn" class="btn-salir">Salir</button>
+  </nav>
+
+  <main class="contenedor">
+    <section class="croquis">
+      <img src="img/croquis-canchas.png" alt="Croquis de canchas" class="croquis-img">
+    </section>
+
+    <section class="panel-reserva">
+      <h2>Reserva de canchas</h2>
+
+      <div class="campo">
+        <label for="cancha">Cancha:</label>
+        <select id="cancha">
+          <option value="">Seleccione una cancha</option>
+          <option value="Cancha 1">Cancha 1</option>
+          <option value="Cancha 2">Cancha 2</option>
+          <option value="Cancha 3">Cancha 3</option>
+          <option value="Cancha 4">Cancha 4</option>
+          <option value="Cancha 5">Cancha 5</option>
+          <option value="Cancha 6">Cancha 6</option>
+          <option value="Cancha 7">Cancha 7</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha">
+      </div>
+
+      <div class="campo">
+        <label for="hora">Hora:</label>
+        <select id="hora">
+          <option value="">Seleccione hora de inicio</option>
+          <option value="07:00">07:00</option>
+          <option value="08:00">08:00</option>
+          <option value="09:00">09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="12:00">12:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="17:00">17:00</option>
+          <option value="18:00">18:00</option>
+          <option value="19:00">19:00</option>
+          <option value="20:00">20:00</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="duracion">Duración:</label>
+        <select id="duracion">
+          <option value="">Seleccione duración</option>
+          <option value="1">1 hora</option>
+          <option value="2">2 horas</option>
+          <option value="3">3 horas</option>
+        </select>
+      </div>
+
+      <div id="estado" class="estado oculto">
+        ✅ <strong>Disponible</strong><br>
+        <span>¿Desea continuar con la reserva?</span>
+      </div>
+
+      <button id="btnReservar" class="btn">Reservar ahora</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Collage Juan Tomis Stack © 2025 – Sistema de reservas digitales
+  </footer>
+
+  <script src="reserva.js"></script>
+</body>
+</html>

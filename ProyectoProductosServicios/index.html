@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Collage Juan Tomis Stack — Acceso</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <!-- Panel izquierdo: branding -->
+    <section class="panel panel-left" aria-hidden="false">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo Collage Juan Tomis Stack" class="brand-logo" />
+        <h1 class="brand-title">Collage Juan Tomis Stack</h1>
+        <p class="brand-slogan">Tu partido comienza aquí: 
+            Rápido fácil y seguro.</p>
+      </div>
+    </section>
+
+    <!-- Panel derecho: formularios (login + registro) -->
+    <section class="panel panel-right">
+      <div class="card">
+        <!-- Contenedor de vistas: usamos clases para fade -->
+        <div id="viewContainer" class="views">
+
+          <!-- Vista: Login -->
+          <article id="loginView" class="view active" aria-labelledby="loginTitle">
+            <h2 id="loginTitle">Iniciar sesión</h2>
+            <form id="loginForm" novalidate>
+              <label class="field">
+                <span class="label-text">Correo electrónico</span>
+                <input type="email" name="email" required placeholder="correo@ejemplo.com" />
+              </label>
+
+              <label class="field">
+                <span class="label-text">Contraseña</span>
+                <input type="password" name="password" required placeholder="●●●●●●●" />
+              </label>
+
+              <div class="row space-between">
+                <button type="submit" class="btn primary">Iniciar sesión</button>
+                <button type="button" id="showRegister" class="btn ghost">Crear cuenta</button>
+              </div>
+
+              <p class="muted small">¿Olvidaste tu contraseña? <a href="#" id="forgotLink">Recuperar</a></p>
+            </form>
+          </article>
+
+          <!-- Vista: Registro -->
+          <article id="registerView" class="view" aria-labelledby="registerTitle" hidden>
+            <h2 id="registerTitle">Crear una cuenta</h2>
+            <form id="registerForm" novalidate>
+              <div class="grid-2">
+                <label class="field">
+                  <span class="label-text">Nombre</span>
+                  <input type="text" name="nombre" required placeholder="Juan" />
+                </label>
+                <label class="field">
+                  <span class="label-text">Apellidos</span>
+                  <input type="text" name="apellidos" required placeholder="Pérez" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span class="label-text">Fecha de nacimiento</span>
+                  <input type="text" id="registerFechaNacimiento" name="fechaNacimiento" placeholder="Fecha de nacimiento (dd/mm/yyyy)" required>
+                </label>
+                <label class="field">
+                  <span class="label-text">Teléfono</span>
+                  <input type="tel" name="telefono" placeholder="999-999-999" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span class="label-text">DNI</span>
+                  <input type="text" name="dni" required placeholder="12345678" />
+                </label>
+                <label class="field">
+                  <span class="label-text">Correo electrónico</span>
+                  <input type="email" name="email" required placeholder="correo@ejemplo.com" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="label-text">Contraseña</span>
+                <input type="password" name="password" required placeholder="Escribe una contraseña segura" />
+              </label>
+
+              <div class="row space-between">
+                <button type="submit" class="btn primary">Registrar cuenta</button>
+                <button type="button" id="backToLogin" class="btn ghost">Volver</button>
+              </div>
+
+              <p class="muted small">Al registrarte aceptas nuestras <a href="#">políticas</a>.</p>
+            </form>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

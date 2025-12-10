@@ -1,0 +1,145 @@
+/* style.css
+   Estilos para Collage Juan Tomis Stack — login + registro con fade */
+:root{
+  --green:#1f7a4c;       /* verde institucional (puedes cambiar) */
+  --green-dark:#185f3e;
+  --bg:#f3f6fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --radius:12px;
+  --shadow: 0 8px 28px rgba(15,23,42,0.08);
+  --maxw:980px;
+  --gap:18px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Layout general */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#eef2ff);color:#0b1220}
+.layout{
+  max-width:var(--maxw);
+  margin:28px auto;
+  display:grid;
+  grid-template-columns: 1fr 460px;
+  gap:var(--gap);
+  align-items:stretch;
+  padding:18px;
+}
+
+/* Panel izquierdo (branding) */
+.panel{border-radius:var(--radius);overflow:hidden}
+.panel-left{
+  background:linear-gradient(180deg,var(--green),var(--green-dark));
+  color:white;
+  display:flex;align-items:center;justify-content:center;padding:28px;
+  box-shadow:var(--shadow);
+  min-height:420px;
+}
+.brand{max-width:320px;text-align:left}
+.brand-logo{width:92px;height:92px;object-fit:contain;border-radius:16px;background:rgba(255,255,255,0.06);padding:8px}
+.brand-title{margin:14px 0 6px;font-size:20px;letter-spacing:0.2px}
+.brand-slogan{margin:0;color:rgba(255,255,255,0.88);font-size:14px}
+
+/* Panel derecho (formulario) */
+.panel-right{display:flex;align-items:center;justify-content:center}
+.card{
+  background:var(--card);
+  padding:22px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  width:100%;
+  max-width:520px;
+}
+
+/* Vistas (fade) */
+.views{position:relative;min-height:320px}
+.view{
+  position:absolute;
+  inset:0;
+  padding:6px 2px;
+  opacity:0;
+  transform:translateY(8px);
+  pointer-events:none;
+  transition:opacity 320ms ease, transform 320ms cubic-bezier(.2,.9,.3,1);
+  will-change:opacity,transform;
+}
+.view.active{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+  position:relative; /* lo ponemos relativo cuando visible para leer bien */
+}
+
+/* Tipografía y campos */
+h2{margin:2px 0 12px;font-size:20px}
+.field{display:block;margin-bottom:12px}
+.label-text{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type="text"],input[type="email"],input[type="password"],input[type="tel"],input[type="date"],select,textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #e6e9ef;
+  background:white;
+  font-size:14px;
+  outline:none;
+}
+input:focus{box-shadow:0 4px 16px rgba(31,119,76,0.06);border-color:var(--green-dark)}
+
+/* Grid y filas */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;gap:10px;align-items:center;margin-top:6px}
+.space-between{justify-content:space-between;align-items:center}
+
+/* Botones */
+.btn{
+  padding:10px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-weight:600;
+  background:transparent;
+}
+.btn.primary{background:var(--green);color:white;box-shadow:0 6px 18px rgba(31,119,76,0.12);border-color:transparent}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid rgba(31,119,76,0.08)}
+.btn:hover{transform:translateY(-2px);transition:transform 160ms ease}
+
+/* Pequeños textos */
+.muted{color:var(--muted);margin-top:10px}
+.small{font-size:13px}
+
+/* Responsive */
+@media (max-width:920px){
+  .layout{grid-template-columns:1fr; padding:12px}
+  .panel-left{order:1;padding:18px;text-align:center}
+  .panel-right{order:2;margin-top:8px}
+  .brand{margin:0 auto}
+  .card{max-width:100%}
+  .grid-2{grid-template-columns:1fr}
+}
+
+/* Accesibilidad visual */
+a{color:var(--green-dark);text-decoration:underline}
+
+/* === TOAST FLOTANTE CENTRADO === */
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: var(--green);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  font-weight: 500;
+  text-align: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.toast.error {
+  background: #e74c3c;
+}
+.toast.success {
+  background: #2ecc71;
+}

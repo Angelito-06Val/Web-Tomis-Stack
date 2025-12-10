@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio — Collage Juan Tomis Stack</title>
+  <link rel="stylesheet" href="styleInicio.css" />
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="logo">
+      <h1><span>Collage</span> Juan Tomis Stack</h1>
+    </div>
+
+    <div class="menu">
+      <a href="#" class="active">Inicio</a>
+      <a href="reservar.html">Reservar cancha</a>
+      <a href="misReservas.html">Mis reservas</a>
+      <button id="logoutBtn" class="btn-salir">Salir</button>
+    </div>
+  </nav>
+
+  <!-- ===== Contenido principal ===== -->
+  <main class="contenido">
+    <h2 id="bienvenida">Bienvenido, <span id="nombreUsuario"></span></h2>
+
+    <section class="novedades">
+      <h3>Novedades</h3>
+      <ul>
+        <li>Reserva tus canchas de forma rápida y sencilla.</li>
+        <li>Consulta tus horarios disponibles.</li>
+        <li>Recibe notificaciones de tus próximas reservas.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    &copy; 2025 Collage Juan Tomis Stack — Todos los derechos reservados.
+  </footer>
+
+  <script>
+    // === Mostrar el nombre del usuario ===
+    document.addEventListener("DOMContentLoaded", () => {
+      const nombre = localStorage.getItem("nombreUsuario");
+      const nombreElemento = document.getElementById("nombreUsuario");
+
+      if (nombre) {
+        nombreElemento.textContent = nombre;
+      } else {
+        nombreElemento.textContent = "Usuario";
+      }
+
+      // === Botón de salir ===
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("nombreUsuario");
+        window.location.href = "index.html";
+      });
+    });
+  </script>
+</body>
+</html>
